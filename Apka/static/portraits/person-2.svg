@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360">
+  <rect width="320" height="360" fill="#fef3c7"/>
+  <!-- Gray hair bun -->
+  <circle cx="160" cy="72" r="28" fill="#cbd5e1"/>
+  <!-- Beige winter coat & burgundy scarf -->
+  <path d="M52 360 C52 270, 96 242, 160 242 C224 242, 268 270, 268 360 Z" fill="#d6c29f"/>
+  <path d="M112 246 Q160 296 208 246 L195 280 Q160 306 125 280 Z" fill="#881337"/>
+  <!-- Face -->
+  <rect x="143" y="198" width="34" height="50" rx="12" fill="#f2c8a8"/>
+  <ellipse cx="160" cy="148" rx="52" ry="62" fill="#f7d7bd"/>
+  <path d="M106 142 C106 82, 214 82, 214 142 C200 108, 120 108, 106 142 Z" fill="#e2e8f0"/>
+  <!-- Eyes & Gentle lines -->
+  <circle cx="138" cy="144" r="4" fill="#475569"/>
+  <circle cx="182" cy="144" r="4" fill="#475569"/>
+  <path d="M144 176 Q160 183 176 176" fill="none" stroke="#9f6652" stroke-width="3" stroke-linecap="round"/>
+  <rect x="14" y="14" width="122" height="28" rx="6" fill="#b91c1c"/>
+  <text x="75" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">PILNY ALERT</text>
+</svg>

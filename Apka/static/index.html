@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="description" content="Zaginieni — aplikacja o osobach zaginionych z alertami, powiadomieniami w tle, lokalizacją GPS oraz szybkim alarmem 112." />
+  <title>Zaginieni — Alerty i Poszukiwania</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icons/icon-192.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/static/icons/icon-192.svg" alt="Zaginieni logo" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">Zaginieni</h1>
+          <p class="brand-subtitle" id="headerStatusText">System alertów i powiadomień w tle</p>
+        </div>
+      </div>
+
+      <div class="header-actions" id="guestHeaderActions">
+        <button type="button" class="btn btn-outline-light" id="btnHeaderLogin">Logowanie</button>
+        <button type="button" class="btn btn-primary" id="btnHeaderRegister">Rejestracja</button>
+      </div>
+
+      <div class="header-actions hidden" id="authHeaderActions">
+        <span class="bg-status-pill" id="bgStatusPill" title="Status monitorowania w tle">
+          <span class="status-dot"></span>
+          <span id="bgStatusLabel">Tło: aktywne</span>
+        </span>
+        <a href="tel:112" class="btn btn-emergency btn-sm" id="btnHeader112">112</a>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btnHeaderLogout">Wyloguj</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Live Alert Banner -->
+  <div id="liveBanner" class="live-banner hidden" role="alert">
+    <div class="live-banner-content">
+      <strong id="liveBannerTitle">NOWY ALERT</strong>
+      <span id="liveBannerMsg"></span>
+    </div>
+    <button type="button" class="btn-close-banner" id="btnCloseBanner" aria-label="Zamknij">×</button>
+  </div>
+
+  <!-- AUTH VIEW (Guest) -->
+  <main id="authView" class="auth-container">
+    <section class="auth-hero card">
+      <div class="hero-badge">ALERT OBYWATELSKI 24/7</div>
+      <h2>Pomóż odnaleźć osoby zaginione w Twojej okolicy</h2>
+      <p>
+        Aplikacja <strong>Zaginieni</strong> wysyła natychmiastowe alerty regionalne, działa w tle poprzez Service Worker
+        oraz umożliwia szybkie zgłoszenie obserwacji przyciskiem <em>Widziałem / Widziałam</em> lub połączenie z numerem alarmowym <strong>112</strong>.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="btnHeroLogin">Przejdź do logowania</button>
+        <button type="button" class="btn btn-secondary" id="btnHeroRegister">Załóż konto</button>
+      </div>
+      <ul class="hero-features">
+        <li>Alerty dla wybranego województwa i miasta oraz powiadomienia działające w tle</li>
+        <li>Lokalizacja GPS wskazująca najbliższe zgłoszenia zaginięć</li>
+        <li>Bezpośredni przycisk numeru alarmowego 112 oraz formularz „Widziałem / Widziałam”</li>
+      </ul>
+    </section>
+
+    <section class="auth-panel card">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true">Logowanie</button>
+        <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false">Rejestracja</button>
+      </div>
+
+      <div id="authFeedback" class="feedback hidden" role="status"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="form-stack">
+        <div class="form-group">
+          <label for="loginUsername">Nazwa użytkownika</label>
+          <input type="text" id="loginUsername" name="username" required autocomplete="username" placeholder="np. jan_kowalski" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Hasło</label>
+          <input type="password" id="loginPassword" name="password" required autocomplete="current-password" placeholder="Wpisz hasło" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Zaloguj się</button>
+        <p class="auth-switch-hint">
+          Nie masz jeszcze konta?
+          <button type="button" class="link-btn" id="btnSwitchToRegister">Zarejestruj się</button>
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="form-stack hidden">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regFirstName">Imię</label>
+            <input type="text" id="regFirstName" name="first_name" required placeholder="Jan" />
+          </div>
+          <div class="form-group">
+            <label for="regLastName">Nazwisko</label>
+            <input type="text" id="regLastName" name="last_name" required placeholder="Kowalski" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regUsername">Nazwa użytkownika</label>
+            <input type="text" id="regUsername" name="username" required autocomplete="username" placeholder="jan_kowalski" />
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Nr telefonu</label>
+            <input type="tel" id="regPhone" name="phone" required placeholder="+48 600 000 000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Adres e-mail</label>
+          <input type="email" id="regEmail" name="email" required autocomplete="email" placeholder="jan@example.pl" />
+        </div>
+
+        <div class="location-helper">
+          <button type="button" class="btn btn-outline btn-sm" id="btnRegLocate">
+            📍 Pobierz moją lokalizację GPS
+          </button>
+          <span id="regLocateStatus" class="muted-text"></span>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regVoivodeship">Województwo</label>
+            <select id="regVoivodeship" name="voivodeship" required></select>
+          </div>
+          <div class="form-group">
+            <label for="regCity">Miasto</label>
+            <input type="text" id="regCity" name="city" list="regCityList" required placeholder="np. Warszawa" />
+            <datalist id="regCityList"></datalist>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Hasło (min. 6 znaków)</label>
+          <input type="password" id="regPassword" name="password" required minlength="6" autocomplete="new-password" placeholder="Utwórz bezpieczne hasło" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Utwórz konto i zaloguj</button>
+        <p class="auth-switch-hint">
+          Masz już konto?
+          <button type="button" class="link-btn" id="btnSwitchToLogin">Zaloguj się</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED APP VIEW -->
+  <main id="appView" class="app-container hidden">
+    <!-- Navigation Tabs -->
+    <nav class="app-nav" aria-label="Główna nawigacja">
+      <button type="button" class="nav-btn active" data-section="missingSection">
+        <span>Osoby zaginione</span>
+      </button>
+      <button type="button" class="nav-btn" data-section="alertsSection">
+        <span>Alerty i powiadomienia</span>
+        <span class="badge hidden" id="alertsBadge">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-section="profileSection">
+        <span>Profil użytkownika</span>
+      </button>
+    </nav>
+
+    <!-- SECTION: MISSING PERSONS -->
+    <section id="missingSection" class="app-section">
+      <div class="toolbar card">
+        <div class="toolbar-top">
+          <div>
+            <h2>Aktualne poszukiwania</h2>
+            <p class="muted-text" id="activeRegionSummary">Region: cała Polska</p>
+          </div>
+          <div class="toolbar-buttons">
+            <button type="button" class="btn btn-outline btn-sm" id="btnUseGpsFilter">📍 Lokalizuj mnie</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnToggleNearby">Tylko w pobliżu</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="form-group">
+            <label for="filterSearch">Szukaj osoby, miejsca lub opisu</label>
+            <input type="search" id="filterSearch" placeholder="Imię, nazwisko, ulica, opis..." />
+          </div>
+          <div class="form-group">
+            <label for="filterVoivodeship">Województwo</label>
+            <select id="filterVoivodeship">
+              <option value="">Wszystkie województwa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filterCity">Miasto</label>
+            <input type="text" id="filterCity" placeholder="Dowolne miasto" />
+          </div>
+        </div>
+      </div>
+
+      <div id="missingGrid" class="missing-grid"></div>
+      <div id="missingEmpty" class="card empty-state hidden">
+        <h3>Brak zgłoszeń dla wybranych filtrów</h3>
+        <p>Zmień województwo, wyczyść wyszukiwanie lub wyłącz filtr „Tylko w pobliżu”.</p>
+      </div>
+    </section>
+
+    <!-- SECTION: ALERTS & BACKGROUND NOTIFICATIONS -->
+    <section id="alertsSection" class="app-section hidden">
+      <div class="card alerts-control-card">
+        <div class="alerts-control-header">
+          <div>
+            <h2>Alerty i powiadomienia w tle</h2>
+            <p class="muted-text">
+              Aplikacja monitoruje nowe zgłoszenia w tle przez Service Worker oraz strumień na żywo, nawet gdy karta nie jest aktywna.
+            </p>
+          </div>
+          <div class="alerts-control-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btnEnableNotifications">Włącz powiadomienia</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnSendTestAlert">Wyślij testowy alert</button>
+            <button type="button" class="btn btn-outline btn-sm hidden" id="btnInstallPwa">Zainstaluj aplikację (PWA)</button>
+          </div>
+        </div>
+        <div class="notification-status-grid">
+          <div class="status-box">
+            <span class="status-label">Powiadomienia przeglądarki</span>
+            <strong id="notifPermState">Sprawdzanie...</strong>
+          </div>
+          <div class="status-box">
+            <span class="status-label">Service Worker (praca w tle)</span>
+            <strong id="swStateText">Rejestrowanie...</strong>
+          </div>
+          <div class="status-box">
+            <span class="status-label">Strumień alertów na żywo</span>
+            <strong id="sseStateText">Łączenie...</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="alertsList" class="alerts-list"></div>
+    </section>
+
+    <!-- SECTION: USER PROFILE -->
+    <section id="profileSection" class="app-section hidden">
+      <div class="profile-grid">
+        <div class="card">
+          <h2>Twój profil użytkownika</h2>
+          <div class="profile-summary" id="profileSummary"></div>
+
+          <div class="profile-actions-row">
+            <button type="button" class="btn btn-secondary" id="btnProfileLogout">Wyloguj się</button>
+            <button type="button" class="btn btn-danger" id="btnOpenDeleteAccount">Usuń konto</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Zmiana województwa, miasta i lokalizacji</h2>
+          <div id="profileFeedback" class="feedback hidden" role="status"></div>
+          <form id="profileForm" class="form-stack">
+            <div class="location-helper">
+              <button type="button" class="btn btn-outline btn-sm" id="btnProfileLocate">
+                📍 Wykryj bieżącą lokalizację GPS
+              </button>
+              <span id="profileLocateStatus" class="muted-text"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="profVoivodeship">Województwo</label>
+              <select id="profVoivodeship" name="voivodeship" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="profCity">Miasto</label>
+              <input type="text" id="profCity" name="city" list="profCityList" required />
+              <datalist id="profCityList"></datalist>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="profNotifEnabled" checked />
+              <span>Otrzymuj powiadomienia o alertach w moim województwie</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="profBgSyncEnabled" checked />
+              <span>Działanie w tle (synchronizacja alertów w Service Workerze)</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary">Zapisz zmiany lokalizacji i alertów</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: MISSING PERSON DETAILS -->
+  <div id="detailsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailsName">
+    <div class="modal-backdrop" data-close-modal="detailsModal"></div>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="alert-pill" id="detailsAlertLevel"></span>
+          <h2 id="detailsName"></h2>
+        </div>
+        <button type="button" class="btn-icon-close" data-close-modal="detailsModal" aria-label="Zamknij">×</button>
+      </div>
+      <div class="modal-body details-body">
+        <img id="detailsPhoto" src="" alt="Zdjęcie osoby zaginionej" class="details-photo" />
+        <div class="details-info">
+          <dl class="details-specs" id="detailsSpecs"></dl>
+          <div class="details-description">
+            <h3>Szczegółowy opis i okoliczności zaginięcia</h3>
+            <p id="detailsDescription"></p>
+          </div>
+          <div class="details-sightings">
+            <h3>Ostatnie zgłoszenia obserwacji</h3>
+            <ul id="detailsSightingsList"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-warning" id="btnDetailsSighting">Widziałem / Widziałam</button>
+        <button type="button" class="btn btn-emergency" id="btnDetails112">Numer alarmowy 112</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SIGHTING REPORT ("Widziałem / Widziałam") -->
+  <div id="sightingModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sightingModalTitle">
+    <div class="modal-backdrop" data-close-modal="sightingModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="sightingModalTitle">Widziałem / Widziałam osobę zaginioną</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="sightingModal" aria-label="Zamknij">×</button>
+      </div>
+      <form id="sightingForm" class="modal-body form-stack">
+        <input type="hidden" id="sightingPersonId" />
+        <p class="muted-text" id="sightingPersonLabel"></p>
+        <div id="sightingFeedback" class="feedback hidden"></div>
+
+        <div class="location-helper">
+          <button type="button" class="btn btn-outline btn-sm" id="btnSightingLocate">
+            📍 Dołącz moją lokalizację GPS
+          </button>
+          <span id="sightingGpsStatus" class="muted-text"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="sightingLocation">Miejsce obserwacji (miasto, ulica, obiekt)</label>
+          <input type="text" id="sightingLocation" required placeholder="np. Warszawa, ul. Marszałkowska przy metrze" />
+        </div>
+
+        <div class="form-group">
+          <label for="sightingTime">Kiedy widziano osobę?</label>
+          <input type="text" id="sightingTime" placeholder="np. dzisiaj około 15:20" />
+        </div>
+
+        <div class="form-group">
+          <label for="sightingDetails">Dodatkowe informacje (kierunek przemieszczania, ubiór)</label>
+          <textarea id="sightingDetails" rows="3" placeholder="Opisz szczegóły, które mogą pomóc służbom..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="sightingModal">Anuluj</button>
+          <button type="submit" class="btn btn-warning">Wyślij zgłoszenie</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EMERGENCY 112 -->
+  <div id="emergencyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="emergencyTitle">
+    <div class="modal-backdrop" data-close-modal="emergencyModal"></div>
+    <div class="modal-card">
+      <div class="modal-header emergency-header">
+        <h2 id="emergencyTitle">Numer alarmowy 112</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="emergencyModal" aria-label="Zamknij">×</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p>
+          Jeśli widzisz osobę zaginioną lub znajduje się ona w bezpośrednim zagrożeniu życia lub zdrowia,
+          natychmiast zadzwoń pod numer alarmowy <strong>112</strong>.
+        </p>
+        <div class="emergency-case-box" id="emergencyCaseBox"></div>
+        <a href="tel:112" class="btn btn-emergency btn-block btn-lg">📞 Zadzwoń teraz na 112</a>
+        <p class="muted-text">
+          Na urządzeniach mobilnych przycisk automatycznie otworzy telefon z wybranym numerem 112.
+          Na komputerze możesz użyć aplikacji Telefon lub wybrać numer 112 na swoim telefonie.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETE ACCOUNT CONFIRMATION -->
+  <div id="deleteAccountModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-backdrop" data-close-modal="deleteAccountModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle">Potwierdź usunięcie konta</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="deleteAccountModal" aria-label="Zamknij">×</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p>
+          Czy na pewno chcesz trwale usunąć swoje konto w aplikacji <strong>Zaginieni</strong>?
+          Twoje dane logowania, ustawienia lokalizacji oraz sesje zostaną bezpowrotnie usunięte.
+        </p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="deleteAccountModal">Anuluj</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmDeleteAccount">Tak, usuń konto trwale</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

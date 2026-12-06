@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360">
+  <rect width="320" height="360" fill="#e0e7ff"/>
+  <!-- Navy quilted jacket -->
+  <path d="M46 360 C46 270, 94 242, 160 242 C226 242, 274 270, 274 360 Z" fill="#1e3a8a"/>
+  <path d="M130 244 L160 288 L190 244 Z" fill="#93c5fd"/>
+  <!-- Face -->
+  <rect x="140" y="196" width="40" height="54" rx="14" fill="#eec09e"/>
+  <ellipse cx="160" cy="144" rx="54" ry="64" fill="#f4cfb2"/>
+  <!-- Salt-and-pepper hair -->
+  <path d="M106 132 C106 76, 214 76, 214 132 C194 102, 126 102, 106 132 Z" fill="#475569"/>
+  <!-- Black rectangular glasses -->
+  <rect x="118" y="128" width="34" height="22" rx="5" fill="none" stroke="#0f172a" stroke-width="3.8"/>
+  <rect x="168" y="128" width="34" height="22" rx="5" fill="none" stroke="#0f172a" stroke-width="3.8"/>
+  <line x1="152" y1="138" x2="168" y2="138" stroke="#0f172a" stroke-width="3.8"/>
+  <circle cx="135" cy="139" r="4" fill="#451a03"/>
+  <circle cx="185" cy="139" r="4" fill="#451a03"/>
+  <line x1="146" y1="176" x2="174" y2="176" stroke="#8c543e" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="14" y="14" width="144" height="28" rx="6" fill="#d97706"/>
+  <text x="86" y="33" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">ALERT REGIONALNY</text>
+</svg>

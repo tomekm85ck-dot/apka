@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360">
+  <rect width="320" height="360" fill="#dbeafe"/>
+  <circle cx="160" cy="140" r="120" fill="#bfdbfe" opacity="0.5"/>
+  <!-- Red jacket -->
+  <path d="M55 360 C55 275, 95 245, 160 245 C225 245, 265 275, 265 360 Z" fill="#dc2626"/>
+  <path d="M128 248 L160 285 L192 248" fill="#1e3a8a"/>
+  <!-- Neck & Face -->
+  <rect x="142" y="195" width="36" height="58" rx="14" fill="#f3c6a5"/>
+  <ellipse cx="160" cy="145" rx="54" ry="64" fill="#fbd5b5"/>
+  <!-- Hair (light blond) -->
+  <path d="M104 135 C104 75, 216 70, 216 135 C208 106, 178 96, 152 104 C132 109, 114 118, 104 135 Z" fill="#eab308"/>
+  <!-- Glasses -->
+  <rect x="118" y="128" width="34" height="24" rx="7" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+  <rect x="168" y="128" width="34" height="24" rx="7" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+  <line x1="152" y1="139" x2="168" y2="139" stroke="#1e3a8a" stroke-width="4"/>
+  <!-- Eyes & Smile -->
+  <circle cx="135" cy="140" r="4.5" fill="#1d4ed8"/>
+  <circle cx="185" cy="140" r="4.5" fill="#1d4ed8"/>
+  <path d="M145 174 Q160 184 175 174" fill="none" stroke="#9a5b44" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="14" y="14" width="122" height="28" rx="6" fill="#dc2626"/>
+  <text x="75" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">CHILD ALERT</text>
+</svg>

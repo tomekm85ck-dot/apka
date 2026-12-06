@@ -1,0 +1,25 @@
+{
+  "name": "Zaginieni — Alerty i Poszukiwania",
+  "short_name": "Zaginieni",
+  "description": "Aplikacja o osobach zaginionych z alertami regionalnymi, powiadomieniami w tle, geolokalizacją i szybkim alarmem 112.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#b91c1c",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

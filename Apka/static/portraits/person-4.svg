@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360">
+  <rect width="320" height="360" fill="#fce7f3"/>
+  <!-- Long ginger hair -->
+  <path d="M92 140 C92 70, 228 70, 228 140 L236 250 L84 250 Z" fill="#c2410c"/>
+  <!-- Black puffer jacket -->
+  <path d="M52 360 C52 272, 96 244, 160 244 C224 244, 268 272, 268 360 Z" fill="#18181b"/>
+  <!-- Face -->
+  <rect x="143" y="198" width="34" height="54" rx="14" fill="#f7cbb0"/>
+  <ellipse cx="160" cy="146" rx="52" ry="62" fill="#fde0cd"/>
+  <path d="M108 134 C118 96, 202 96, 212 134 C194 114, 126 114, 108 134 Z" fill="#c2410c"/>
+  <!-- Green eyes & freckles -->
+  <circle cx="138" cy="142" r="4.5" fill="#15803d"/>
+  <circle cx="182" cy="142" r="4.5" fill="#15803d"/>
+  <circle cx="128" cy="154" r="1.6" fill="#c2410c" opacity="0.55"/>
+  <circle cx="134" cy="158" r="1.6" fill="#c2410c" opacity="0.55"/>
+  <circle cx="188" cy="154" r="1.6" fill="#c2410c" opacity="0.55"/>
+  <circle cx="194" cy="158" r="1.6" fill="#c2410c" opacity="0.55"/>
+  <path d="M145 174 Q160 182 175 174" fill="none" stroke="#9f5c49" stroke-width="3" stroke-linecap="round"/>
+  <rect x="14" y="14" width="144" height="28" rx="6" fill="#d97706"/>
+  <text x="86" y="33" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">ALERT REGIONALNY</text>
+</svg>

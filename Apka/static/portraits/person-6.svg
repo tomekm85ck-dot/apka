@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360">
+  <rect width="320" height="360" fill="#fef9c3"/>
+  <!-- Ponytail back -->
+  <circle cx="160" cy="84" r="24" fill="#a16207"/>
+  <!-- Camel coat & black turtleneck -->
+  <path d="M52 360 C52 272, 96 244, 160 244 C224 244, 268 272, 268 360 Z" fill="#b45309"/>
+  <rect x="136" y="218" width="48" height="38" rx="10" fill="#18181b"/>
+  <!-- Face -->
+  <ellipse cx="160" cy="146" rx="52" ry="62" fill="#fae0c8"/>
+  <path d="M108 136 C108 82, 212 82, 212 136 C192 106, 128 106, 108 136 Z" fill="#ca8a04"/>
+  <circle cx="138" cy="142" r="4.5" fill="#1d4ed8"/>
+  <circle cx="182" cy="142" r="4.5" fill="#1d4ed8"/>
+  <path d="M145 174 Q160 182 175 174" fill="none" stroke="#9f5c49" stroke-width="3" stroke-linecap="round"/>
+  <rect x="14" y="14" width="122" height="28" rx="6" fill="#b91c1c"/>
+  <text x="75" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">PILNY ALERT</text>
+</svg>

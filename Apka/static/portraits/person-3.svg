@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360">
+  <rect width="320" height="360" fill="#e2e8f0"/>
+  <!-- Dark green parka -->
+  <path d="M44 360 C44 268, 92 238, 160 238 C228 238, 276 268, 276 360 Z" fill="#14532d"/>
+  <path d="M122 242 L160 296 L198 242" fill="#334155"/>
+  <!-- Neck & Face -->
+  <rect x="139" y="196" width="42" height="54" rx="14" fill="#e8b896"/>
+  <ellipse cx="160" cy="144" rx="56" ry="66" fill="#f1c7a8"/>
+  <!-- Short dark brown hair & beard -->
+  <path d="M104 134 C102 72, 218 72, 216 134 C198 102, 122 102, 104 134 Z" fill="#451a03"/>
+  <path d="M108 158 C110 202, 134 214, 160 214 C186 214, 210 202, 212 158 C202 182, 184 190, 160 190 C136 190, 118 182, 108 158 Z" fill="#5c2d16" opacity="0.85"/>
+  <!-- Eyes & Mouth -->
+  <circle cx="136" cy="140" r="4.5" fill="#78350f"/>
+  <circle cx="184" cy="140" r="4.5" fill="#78350f"/>
+  <line x1="146" y1="176" x2="174" y2="176" stroke="#854d37" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="14" y="14" width="122" height="28" rx="6" fill="#b91c1c"/>
+  <text x="75" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">PILNY ALERT</text>
+</svg>
